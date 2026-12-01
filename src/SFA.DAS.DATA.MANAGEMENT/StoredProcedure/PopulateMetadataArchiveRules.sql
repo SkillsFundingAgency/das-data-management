@@ -5,7 +5,7 @@ CREATE PROCEDURE [dbo].[PopulateMetadataArchiveRules]
 AS
 BEGIN
     SET NOCOUNT ON;
-
+    Truncate table [Mgmt].[ArchiveRule];
     IF NOT EXISTS
     (
         SELECT 1
@@ -22,8 +22,8 @@ BEGIN
         VALUES
         (
             'MarketoLeadActivities_20200801', DB_NAME(), 'ASData_PL', 'MarketoLeadActivities', 'DateBased',
-            'ActivityDate', '2020-08-01', 'dbo.SelectArchiveRows', 'dbo.DeleteArchivedRows',
-            'Marketo/MarketoLeadActivities', 'Parquet', 0
+            'ActivityDate', '2020-08-01', NULL,NULL,
+            'Marketo/MarketoLeadActivities', 'Parquet', 1
         );
     END;
 END;

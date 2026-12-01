@@ -645,6 +645,7 @@
 
     <Build Include="Tables\AsDataPL_RiskAssessmentTool_Incentive_PAYE.sql" />
     <Build Include="StoredProcedure\ImportRiskAssessmentTool_Incentive_PAYE.sql" />
-
+    <Build Include="StoredProcedure\ArchiveManifestLog.sql" />
+    <Build Include="StoredProcedure\GenerateArchiveQueries.sql" />
   </ItemGroup>
 </Project>

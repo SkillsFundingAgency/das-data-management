@@ -66,7 +66,7 @@ BEGIN TRY
         + '''';
 
     SET @CountQuery =
-        'SELECT COUNT(*) AS RowCount FROM '
+        'SELECT COUNT(*) AS [RowCount] FROM '
         + QUOTENAME(@SchemaName) + '.'
         + QUOTENAME(@TableName)
         + ' WHERE '

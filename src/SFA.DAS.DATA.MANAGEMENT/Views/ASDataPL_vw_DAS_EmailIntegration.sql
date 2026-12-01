@@ -1,4 +1,5 @@
 ﻿CREATE VIEW ASData_PL.vw_DAS_EmailIntegration
+
 AS
 SELECT
     Email,

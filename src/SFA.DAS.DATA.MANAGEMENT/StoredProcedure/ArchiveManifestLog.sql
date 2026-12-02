@@ -11,6 +11,7 @@
     , @ValidationStatus  VARCHAR(50) = NULL
     , @ApprovalStatus    VARCHAR(50) = NULL
     , @DeleteStatus      VARCHAR(50) = NULL
+    , @DeleteGate        VARCHAR(50) = NULL
     , @ADFRunId          VARCHAR(100) = NULL
     , @ErrorDetails      NVARCHAR(MAX) = NULL
 )
@@ -49,6 +50,7 @@ BEGIN TRY
             , ValidationStatus = COALESCE(@ValidationStatus, ValidationStatus)
             , ApprovalStatus   = COALESCE(@ApprovalStatus, ApprovalStatus)
             , DeleteStatus     = COALESCE(@DeleteStatus, DeleteStatus)
+            , DeleteGate       = COALESCE(@DeleteGate,DeleteGate)
             , ADFRunId         = COALESCE(@ADFRunId, ADFRunId)
             , ErrorDetails     = COALESCE(@ErrorDetails, ErrorDetails)
             , ModifiedDate     = GETDATE()

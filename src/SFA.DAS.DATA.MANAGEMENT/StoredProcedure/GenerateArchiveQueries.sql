@@ -45,7 +45,8 @@ BEGIN TRY
         , @ArchiveColumn VARCHAR(128)
         , @ArchiveBeforeDate DATETIME
         , @ArchiveQuery NVARCHAR(MAX)
-        , @CountQuery NVARCHAR(MAX);
+        , @CountQuery NVARCHAR(MAX)
+        , @DeleteQuery NVARCHAR(MAX)
 
     SELECT
           @SchemaName = SchemaName
@@ -66,7 +67,11 @@ BEGIN TRY
         + '''';
 
     SET @CountQuery =
-        'SELECT COUNT(*) AS [RowCount] FROM '
+        'SELECT
+    COUNT(*) AS [RowCount],
+    MIN(' + QUOTENAME(@ArchiveColumn) + ') AS [MinArchiveDate],
+    MAX(' + QUOTENAME(@ArchiveColumn) + ') AS [MaxArchiveDate]
+    FROM '
         + QUOTENAME(@SchemaName) + '.'
         + QUOTENAME(@TableName)
         + ' WHERE '
@@ -74,12 +79,21 @@ BEGIN TRY
         + ' < '''
         + CONVERT(VARCHAR(23), @ArchiveBeforeDate, 121)
         + '''';
+    SET @DeleteQuery =
+    'DELETE FROM '
+    + QUOTENAME(@SchemaName) + '.'
+    + QUOTENAME(@TableName)
+    + ' WHERE '
+    + QUOTENAME(@ArchiveColumn)
+    + ' < '''
+    + CONVERT(VARCHAR(23), @ArchiveBeforeDate, 121)
+    + '''';
 
     SELECT
 
          @ArchiveQuery AS ArchiveQuery
-        , @CountQuery AS CountQuery;
-
+        , @CountQuery AS CountQuery
+        , @DeleteQuery AS DeleteQuery;
     /* Update Log Execution Results as Success */
 
     UPDATE Mgmt.Log_Execution_Results
